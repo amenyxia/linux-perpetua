@@ -147,9 +147,10 @@ static void dsi_mgr_settle_boot_stream(struct msm_dsi *msm_dsi, struct msm_dsi *
 	    !(other && msm_dsi_host_holds_boot_stream(other->host)))
 		return;
 
-	if (msm_dsi_host_boot_stream_fits(msm_dsi->host, is_bonded_dsi) &&
-	    (!other || msm_dsi_host_boot_stream_fits(other->host, is_bonded_dsi)))
-		return;
+	/*
+	 * erhai: program the links ourselves from the first modeset, so the
+	 * slave PLL gets its system muxes before any video is streamed.
+	 */
 
 	if (priv->kms->funcs->end_boot_stream)
 		priv->kms->funcs->end_boot_stream(priv->kms);
